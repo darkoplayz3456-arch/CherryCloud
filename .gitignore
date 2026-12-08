@@ -1,0 +1,10 @@
+node_modules
+.next
+.env.local
+.env*.local
+data/.fleet-secret
+data/live-state.json
+cherry-infra
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
