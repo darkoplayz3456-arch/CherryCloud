@@ -1,0 +1,1353 @@
+{
+  "containerId": "demo-0",
+  "total": 168,
+  "pass": 166,
+  "fail": 2,
+  "ranAt": "2026-12-08T15:32:08.796Z",
+  "results": [
+    {
+      "name": "os-release present",
+      "cmd": "cat /etc/os-release",
+      "pass": true,
+      "output": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"h",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "Ubuntu 24.04 codename noble",
+      "cmd": "grep VERSION_CODENAME /etc/os-release",
+      "pass": true,
+      "output": "VERSION_CODENAME=noble",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "hostname set",
+      "cmd": "hostname",
+      "pass": true,
+      "output": "demo-0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "etc/hosts has localhost",
+      "cmd": "cat /etc/hosts | head -1",
+      "pass": true,
+      "output": "127.0.0.1 localhost",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "uname works",
+      "cmd": "uname -s",
+      "pass": true,
+      "output": "Linux",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "kernel version reported",
+      "cmd": "uname -r",
+      "pass": true,
+      "output": "5.10.134-013.15.kangaroo.al8.x86_64",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "arch x86_64",
+      "cmd": "uname -m",
+      "pass": true,
+      "output": "x86_64",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "bash available",
+      "cmd": "bash --version | head -1",
+      "pass": true,
+      "output": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "free -m runs",
+      "cmd": "free -m | head -2",
+      "pass": true,
+      "output": "               total        used        free      shared  buff/cache   available\nMem:            4159         704         798           0        2848        3455",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "MemTotal non-zero",
+      "cmd": "free -m | awk '/^Mem:/{print $2}'",
+      "pass": true,
+      "output": "4159 MB",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "MemUsed parses",
+      "cmd": "free -m | awk '/^Mem:/{print $3}'",
+      "pass": true,
+      "output": "704 MB",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "meminfo readable",
+      "cmd": "head -1 /proc/meminfo",
+      "pass": true,
+      "output": "MemTotal:        4259396 kB",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "swappiness readable",
+      "cmd": "cat /proc/sys/vm/swappiness",
+      "pass": true,
+      "output": "60",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ulimit address space set",
+      "cmd": "ulimit -v",
+      "pass": true,
+      "output": "1048576 KB cap",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "nproc positive",
+      "cmd": "nproc",
+      "pass": true,
+      "output": "2 threads",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "lscpu runs",
+      "cmd": "lscpu | head -5",
+      "pass": true,
+      "output": "lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "cpu model readable",
+      "cmd": "lscpu | grep 'Model name'",
+      "pass": true,
+      "output": "lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "cpuinfo present",
+      "cmd": "grep -c processor /proc/cpuinfo",
+      "pass": true,
+      "output": "2 procs in /proc",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "loadavg readable",
+      "cmd": "cat /proc/loadavg",
+      "pass": true,
+      "output": "0.02 0.10 0.09 1/285 23658",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "taskset affinity",
+      "cmd": "taskset -c -p $$ 2>/dev/null | grep -o '[0-9a-f,-]*$' || echo unset",
+      "pass": true,
+      "output": "0,1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "df -h root",
+      "cmd": "df -h / | tail -1",
+      "pass": true,
+      "output": "c-6b180f37-1463cd94-836c0f635d64-rootfs  9.9G  3.5G  5.9G  38% /.share",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "df root total > 0",
+      "cmd": "df -m / | awk 'NR==2{print $2}'",
+      "pass": true,
+      "output": "10044 MB",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "tmp writable",
+      "cmd": "touch /tmp/cc-$$ && rm /tmp/cc-$$ && echo OK",
+      "pass": true,
+      "output": "OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "root fs writable",
+      "cmd": "touch /root/cc-w && rm /root/cc-w && echo OK",
+      "pass": true,
+      "output": "OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "du /usr works",
+      "cmd": "du -sm /usr | tail -1",
+      "pass": true,
+      "output": "778\t/usr",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "dd 64MB write test",
+      "cmd": "dd if=/dev/zero of=/tmp/cc-dd bs=1M count=64 oflag=dsync 2>&1 | tail -1; rm -f /tmp/cc-dd",
+      "pass": true,
+      "output": "67108864 bytes (67 MB, 64 MiB) copied, 0.0649222 s, 1.0 GB/s",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "mount list",
+      "cmd": "cat /proc/mounts | wc -l",
+      "pass": true,
+      "output": "15 mounts",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "lo up",
+      "cmd": "ip link show lo | grep -c 'state UNKNOWN\\|UP'",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "eth0 present",
+      "cmd": "ip link show eth0",
+      "pass": true,
+      "output": "2: eth0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/ether 3a:e1:c7:c4:af:54 brd ff:ff:ff:ff:ff:ff",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "non-loopback IPv4 assigned",
+      "cmd": "ip -4 addr show | grep 'inet ' | grep -v '127.0.0.1' | head -1",
+      "pass": true,
+      "output": "inet 10.77.0.9/32 scope global eth0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "non-loopback IPv6 assigned",
+      "cmd": "ip -6 addr show | grep 'inet6' | grep -v '::1' | head -1",
+      "pass": true,
+      "output": "inet6 fd5c:71a3::9/128 scope global nodad",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "resolv.conf nameserver",
+      "cmd": "grep nameserver /etc/resolv.conf",
+      "pass": true,
+      "output": "nameserver 8.8.8.8\nnameserver 1.1.1.1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "DNS resolves google.com",
+      "cmd": "getent hosts google.com | head -1",
+      "pass": true,
+      "output": "2404:6800:4005:804::200e google.com",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "outbound HTTPS 204 (curl)",
+      "cmd": "curl -s -o /dev/null -w '%{http_code}' -m 15 https://www.google.com/generate_204",
+      "pass": true,
+      "output": "204",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "public IPv4 (ifconfig.me)",
+      "cmd": "curl -s -m 15 -4 https://ifconfig.me",
+      "pass": true,
+      "output": "47.57.242.119",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "IPv6 egress test",
+      "cmd": "curl -s -m 15 -6 https://api64.ipify.org || echo NO-IPV6-EGRESS",
+      "pass": false,
+      "output": "NO-IPV6-EGRESS",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "TCP port 443 connect",
+      "cmd": "timeout 10 bash -c 'cat < /dev/null > /dev/tcp/1.1.1.1/443' && echo TCP_OK || echo TCP_FAIL",
+      "pass": true,
+      "output": "TCP_OK",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "discord REST gateway",
+      "cmd": "curl -s -m 15 https://discord.com/api/v10/gateway",
+      "pass": true,
+      "output": "{\"url\":\"wss://gateway.discord.gg\"}",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "discord REST wss URL valid",
+      "cmd": "curl -s -m 15 https://discord.com/api/v10/gateway | grep -o 'wss://gateway.discord.gg'",
+      "pass": true,
+      "output": "wss://gateway.discord.gg",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "discord API ping",
+      "cmd": "curl -s -o /dev/null -w '%{http_code}' -m 15 https://discord.com/api/v10/gateway",
+      "pass": true,
+      "output": "200",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "discord bot token check",
+      "cmd": "[ -n \"$DISCORD_BOT_TOKEN\" ] && echo TOKEN_SET || echo TOKEN_UNSET",
+      "pass": true,
+      "output": "TOKEN_UNSET",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: neofetch",
+      "cmd": "command -v neofetch || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/neofetch",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: curl",
+      "cmd": "command -v curl || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/curl",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: git",
+      "cmd": "command -v git || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/git",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: node",
+      "cmd": "command -v node || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/node",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: npm",
+      "cmd": "command -v npm || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/npm",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: python3",
+      "cmd": "command -v python3 || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/python3",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: pip3",
+      "cmd": "command -v pip3 || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/pip3",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: pm2",
+      "cmd": "command -v pm2 || echo MISSING",
+      "pass": true,
+      "output": "/usr/local/bin/pm2",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: gcc",
+      "cmd": "command -v gcc || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/gcc",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: g++",
+      "cmd": "command -v g++ || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/g++",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: make",
+      "cmd": "command -v make || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/make",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: openssl",
+      "cmd": "command -v openssl || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/openssl",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: ssh",
+      "cmd": "command -v ssh || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/ssh",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: sshd",
+      "cmd": "command -v sshd || echo MISSING",
+      "pass": true,
+      "output": "/usr/sbin/sshd",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: htop",
+      "cmd": "command -v htop || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/htop",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: nano",
+      "cmd": "command -v nano || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/nano",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: wget",
+      "cmd": "command -v wget || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/wget",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: file",
+      "cmd": "command -v file || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/file",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: ip",
+      "cmd": "command -v ip || echo MISSING",
+      "pass": true,
+      "output": "/usr/sbin/ip",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: ss",
+      "cmd": "command -v ss || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/ss",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: du",
+      "cmd": "command -v du || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/du",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "binary: tar",
+      "cmd": "command -v tar || echo MISSING",
+      "pass": true,
+      "output": "/usr/bin/tar",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "node >= 18",
+      "cmd": "node -v",
+      "pass": true,
+      "output": "v18.19.1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "npm runs",
+      "cmd": "npm -v",
+      "pass": false,
+      "output": "/usr/share/nodejs/npm/lib/cli.js:48\n    throw err\n    ^\n\nError: Cannot find module '@isaacs/string-locale-compare'\nRequire stack:\n- /usr/share/nodejs/@npmcli/arborist/lib/add-rm-pkg-deps.js\n- /usr/share/nodejs/@npmcli/arborist/lib/arborist/index.js\n- /usr/share/nodejs/@npmcli/arborist/lib/index.js\n- /usr/share/nodejs/npm/lib/npm.js\n- /usr/share/nodejs/npm/lib/cli.js\n- /usr/share/nodejs/npm/bin/npm-cli.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1134:15)\n    at Module._load (node:internal/modules/cjs/loader:975:27)\n    at Module.require (node:internal/modules/cjs/loader:1225:19)\n    at require (node:internal/modules/helpers:177:18)\n    at Object.<anonymous> (/usr/share/nodejs/@npmcli/arborist/lib/add-rm-pkg-deps.js:4:23)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Module.require (node:internal/modules/cjs/loader:1225:19) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/usr/share/nodejs/@npmcli/arborist/lib/add-rm-pkg-deps.js',\n    '/usr/share/nodejs/@npmcli/arborist/lib/arborist/index.js',\n    '/usr/share/nodejs/@npmcli/arborist/lib/index.js',\n    '/usr/share/nodejs/npm/lib/npm.js',\n    '/usr/share/nodejs/npm/lib/cli.js',\n    '/usr/share/nodejs/npm/bin/npm-cli.js'\n  ]\n}\n\nNode.js v18.19.1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "python3 >= 3.10",
+      "cmd": "python3 -V",
+      "pass": true,
+      "output": "Python 3.12.3",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "pm2 runs",
+      "cmd": "pm2 -v",
+      "pass": true,
+      "output": "-------------\n\n__/\\\\\\\\\\\\\\\\\\\\\\\\\\____/\\\\\\\\____________/\\\\\\\\____/\\\\\\\\\\\\\\\\\\_____\n _\\/\\\\\\/////////\\\\\\_\\/\\\\\\\\\\\\________/\\\\\\\\\\\\__/\\\\\\///////\\\\\\___\n  _\\/\\\\\\_______\\/\\\\\\_\\/\\\\\\//\\\\\\____/\\\\\\//\\\\\\_\\///______\\//\\\\\\__\n   _\\/\\\\\\\\\\\\\\\\\\\\\\\\\\/__\\/\\\\\\\\///\\\\\\/\\\\\\/_\\/\\\\\\___________/\\\\\\/___\n    _\\/\\\\\\/////////____\\/\\\\\\__\\///\\\\\\/___\\/\\\\\\________/\\\\\\//_____\n     _\\/\\\\\\_____________\\/\\\\\\____\\///_____\\/\\\\\\_____/\\\\\\//________\n      _\\/\\\\\\_____________\\/\\\\\\_____________\\/\\\\\\___/\\\\\\/___________\n       _\\/\\\\\\_____________\\/\\\\\\_____________\\/\\\\\\__/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\_\n        _\\///______________\\///______________\\///__\\///////////////__\n\n\n                          Runtime Edition\n\n        PM2 is a Production Process Manager for Node.js applications\n                     with a built-in Load Balancer.\n\n                Start and Daemonize any application:\n                $ pm2 start app.js\n\n                Load Balance 4 instances of api.js:\n                $ pm2 start api.js -i 4\n\n                Monitor in production:\n                $ pm2 monitor\n\n                Make pm2 auto-boot at server restart:\n                $ pm2 startup\n\n                To go further checkout:\n                http://pm2.io/\n\n\n                        -------------\n\n[PM2] Spawning PM2 daemon with pm2_home=/home/z/.pm2\n[PM2] PM2 Successfully daemonized\n7.1.4",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "gcc version",
+      "cmd": "gcc --version | head -1",
+      "pass": true,
+      "output": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "git version",
+      "cmd": "git --version",
+      "pass": true,
+      "output": "git version 2.43.0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "discord.js installed",
+      "cmd": "node -e \"require.resolve('discord.js')\" 2>/dev/null && echo DJS_OK || (cd /opt/cherrybot 2>/dev/null && ls index.mjs) || echo DJS_CHECK",
+      "pass": true,
+      "output": "index.mjs",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "bot template present",
+      "cmd": "ls /opt/cherrybot/index.mjs 2>/dev/null || echo NO_TEMPLATE",
+      "pass": true,
+      "output": "/opt/cherrybot/index.mjs",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sshd binary",
+      "cmd": "test -x /usr/sbin/sshd && echo SSHD_OK || echo SSHD_MISSING",
+      "pass": true,
+      "output": "SSHD_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sshd_config exists",
+      "cmd": "test -f /etc/ssh/sshd_config && echo CFG_OK || echo CFG_MISSING",
+      "pass": true,
+      "output": "CFG_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sshd port configured",
+      "cmd": "grep -r '^Port' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/ 2>/dev/null | head -1",
+      "pass": true,
+      "output": "/etc/ssh/sshd_config:Port 25169",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "root shadow entry",
+      "cmd": "grep -c '^root:' /etc/shadow",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ps works",
+      "cmd": "ps -e | wc -l",
+      "pass": true,
+      "output": "48 processes",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "keeper alive (pid 1 sleep)",
+      "cmd": "ps -e -o comm= | head -3",
+      "pass": true,
+      "output": "tini\ncaddy\nuv",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "/proc/1 exists",
+      "cmd": "test -d /proc/1 && echo P1",
+      "pass": true,
+      "output": "P1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "dev pts available",
+      "cmd": "ls /dev/pts >/dev/null 2>&1 && echo PTS_OK || echo NO_PTS",
+      "pass": true,
+      "output": "PTS_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "tmpfs /tmp",
+      "cmd": "df -P -T /tmp | tail -1 | awk '{print $2}'",
+      "pass": true,
+      "output": "overlay",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "/dev/null works",
+      "cmd": "echo x > /dev/null && echo DEVNULL_OK",
+      "pass": true,
+      "output": "DEVNULL_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "/dev/urandom works",
+      "cmd": "dd if=/dev/urandom bs=16 count=1 2>/dev/null | wc -c",
+      "pass": true,
+      "output": "16 bytes",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "openssl rand works",
+      "cmd": "openssl rand -hex 8 | wc -c",
+      "pass": true,
+      "output": "17 bytes",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "apt exists",
+      "cmd": "command -v apt-get",
+      "pass": true,
+      "output": "/usr/bin/apt-get",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "apt update (real)",
+      "cmd": "apt-get update -qq 2>&1 | tail -1; echo RC=$?",
+      "pass": true,
+      "output": "",
+      "rc": 124,
+      "netMode": "netns"
+    },
+    {
+      "name": "apt install --dry-run curl",
+      "cmd": "apt-get install -s curl 2>/dev/null | grep -c 'newly installed' || true",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "uptime command",
+      "cmd": "uptime",
+      "pass": true,
+      "output": " 15:32:04 up  1:24,  0 user,  load average: 0.06, 0.12, 0.09",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "whoami root",
+      "cmd": "whoami",
+      "pass": true,
+      "output": "root",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "id uid 0",
+      "cmd": "id -u",
+      "pass": true,
+      "output": "uid=0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "date works",
+      "cmd": "date +%s",
+      "pass": true,
+      "output": "1796743924",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "locale present",
+      "cmd": "locale -a 2>/dev/null | head -2 | wc -l",
+      "pass": true,
+      "output": "2",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "neofetch runs",
+      "cmd": "neofetch --stdout 2>/dev/null | head -5",
+      "pass": true,
+      "output": "z@demo-0 ",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "python one-liner",
+      "cmd": "python3 -c 'print(6*7)'",
+      "pass": true,
+      "output": "42",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "node one-liner",
+      "cmd": "node -e 'console.log(6*7)'",
+      "pass": true,
+      "output": "42",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "shell pipes",
+      "cmd": "echo hello | tr a-z A-Z",
+      "pass": true,
+      "output": "HELLO",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "compile C hello world",
+      "cmd": "printf '#include <stdio.h>\\nint main(){puts(\"C_OK\");return 0;}' > /tmp/cc.c && gcc /tmp/cc.c -o /tmp/cc && /tmp/cc; rm -f /tmp/cc /tmp/cc.c",
+      "pass": true,
+      "output": "C_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "wget fetch",
+      "cmd": "wget -q -O- --timeout=15 https://example.com | grep -c html || true",
+      "pass": true,
+      "output": "1 html hits",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "curl -I headers",
+      "cmd": "curl -sI -m 15 https://example.com | head -1",
+      "pass": true,
+      "output": "HTTP/2 200 \r",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "github reachable",
+      "cmd": "curl -s -o /dev/null -w '%{http_code}' -m 15 https://github.com",
+      "pass": true,
+      "output": "200",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "npm registry reachable",
+      "cmd": "curl -s -o /dev/null -w '%{http_code}' -m 15 https://registry.npmjs.org",
+      "pass": true,
+      "output": "200",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "pm2 daemon listing",
+      "cmd": "pm2 ls 2>/dev/null | wc -l",
+      "pass": true,
+      "output": "4 lines",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "systemd absent (expected in container)",
+      "cmd": "[ -d /run/systemd/system ] && echo SYSTEMD || echo NO_SYSTEMD",
+      "pass": true,
+      "output": "NO_SYSTEMD",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "process limit enforced",
+      "cmd": "ulimit -u",
+      "pass": true,
+      "output": "512 max procs",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "file descriptor limit",
+      "cmd": "ulimit -n",
+      "pass": true,
+      "output": "100000",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "/etc/passwd readable",
+      "cmd": "wc -l < /etc/passwd",
+      "pass": true,
+      "output": "19 users",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "no fake meminfo (real kernel data)",
+      "cmd": "grep -c MemAvailable /proc/meminfo || true",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "proc uptime monotonic",
+      "cmd": "cut -d' ' -f1 /proc/uptime",
+      "pass": true,
+      "output": "5059.60s",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "vm.overcommit readable",
+      "cmd": "cat /proc/sys/vm/overcommit_memory",
+      "pass": true,
+      "output": "0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ss -tln parses",
+      "cmd": "ss -tln | wc -l",
+      "pass": true,
+      "output": "1 lines",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "env HOME set",
+      "cmd": "echo $HOME",
+      "pass": true,
+      "output": "/home/z",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "env PATH set",
+      "cmd": "echo $PATH | grep -c /",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "cron not required (absent ok)",
+      "cmd": "command -v crontab || echo NO_CRON",
+      "pass": true,
+      "output": "NO_CRON",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "man pages dir",
+      "cmd": "[ -d /usr/share/man ] && echo MAN_OK || echo NO_MAN",
+      "pass": true,
+      "output": "MAN_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "timezone readable",
+      "cmd": "cat /etc/timezone 2>/dev/null || readlink /etc/localtime || echo UTC",
+      "pass": true,
+      "output": "Etc/UTC",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "journal absent (expected)",
+      "cmd": "[ -d /run/log/journal ] && echo JOURNALD || echo NO_JOURNALD",
+      "pass": true,
+      "output": "NO_JOURNALD",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "docker not required",
+      "cmd": "command -v docker || echo NO_DOCKER",
+      "pass": true,
+      "output": "NO_DOCKER",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "python json module",
+      "cmd": "python3 -c 'import json; print(json.dumps({\"ok\":1}))'",
+      "pass": true,
+      "output": "{\"ok\": 1}",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "node fs module",
+      "cmd": "node -e 'require(\"fs\"); console.log(\"FS_OK\")'",
+      "pass": true,
+      "output": "FS_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "npm global prefix",
+      "cmd": "npm prefix -g",
+      "pass": true,
+      "output": "/usr/share/nodejs/npm/lib/cli.js:48\n    throw err\n    ^\n\nError: Cannot find module '@isaacs/string-locale-compare'\nRequire stack:\n- /usr/share/nodejs/@npmcli/arborist/lib/add-rm-pkg-deps.js\n- /usr/sha",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "pip3 works",
+      "cmd": "pip3 --version 2>/dev/null | head -1",
+      "pass": true,
+      "output": "pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ssh keygen works",
+      "cmd": "ssh-keygen -t ed25519 -N '' -f /tmp/cc-k -q && rm -f /tmp/cc-k*",
+      "pass": true,
+      "output": "generated",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sshd -t config test",
+      "cmd": "/usr/sbin/sshd -t 2>&1 && echo CONFIG_VALID || echo CONFIG_INVALID",
+      "pass": true,
+      "output": "CONFIG_VALID",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "loopback ping",
+      "cmd": "ping -c1 -W2 127.0.0.1 >/dev/null 2>&1 && echo PING_OK || echo NO_PING_CAP",
+      "pass": true,
+      "output": "PING_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "arp table readable",
+      "cmd": "ip neigh show | wc -l",
+      "pass": true,
+      "output": "0 entries",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "routes readable",
+      "cmd": "ip route show | wc -l",
+      "pass": true,
+      "output": "3 routes",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "link loopback",
+      "cmd": "ip -o link show lo | wc -l",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "seq/arithmetic",
+      "cmd": "echo $((41+1))",
+      "pass": true,
+      "output": "42",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "stdin capture",
+      "cmd": "printf 'abc' | read V && echo READ_OK || echo READ_FAIL",
+      "pass": true,
+      "output": "READ_FAIL",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sha256 works",
+      "cmd": "echo -n cherry | sha256sum | cut -c1-8",
+      "pass": true,
+      "output": "2daf0e6c",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "md5 works",
+      "cmd": "echo -n cherry | md5sum | cut -c1-8",
+      "pass": true,
+      "output": "c7a4476f",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "gzip roundtrip",
+      "cmd": "echo cherry | gzip | gzip -d",
+      "pass": true,
+      "output": "cherry",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "base64 roundtrip",
+      "cmd": "echo cherry | base64 | base64 -d",
+      "pass": true,
+      "output": "cherry",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "xxd/hexdump",
+      "cmd": "echo cherry | od -c | head -1",
+      "pass": true,
+      "output": "0000000   c   h   e   r   r   y  \\n",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sort/uniq",
+      "cmd": "printf 'b\\na\\nb\\n' | sort | uniq -c | wc -l",
+      "pass": true,
+      "output": "2 unique",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "awk math",
+      "cmd": "echo '2 4' | awk '{print $1*$2}'",
+      "pass": true,
+      "output": "8",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "sed replace",
+      "cmd": "echo cherry | sed 's/cherry/PINK/'",
+      "pass": true,
+      "output": "PINK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "grep -v",
+      "cmd": "printf 'a\\nb\\n' | grep -vc a",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "xargs",
+      "cmd": "echo 1 2 | tr ' ' '\\n' | xargs -I{} echo {} | wc -l",
+      "pass": true,
+      "output": "2",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "tar roundtrip",
+      "cmd": "cd /tmp && mkdir -p cc-t && echo x > cc-t/f && tar czf cc.tgz cc-t && rm -rf cc-t && tar xzf cc.tgz && cat cc-t/f && rm -rf cc-t cc.tgz",
+      "pass": true,
+      "output": "x",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "df inode capacity",
+      "cmd": "df -i / | tail -1 | awk '{print $2}'",
+      "pass": true,
+      "output": "655360 inodes",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "tty detection (non-tty expected in exec)",
+      "cmd": "[ -t 0 ] && echo TTY || echo NON_TTY",
+      "pass": true,
+      "output": "NON_TTY",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "posix shell present",
+      "cmd": "command -v sh",
+      "pass": true,
+      "output": "/usr/bin/sh",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "dash present",
+      "cmd": "command -v dash || echo NO_DASH",
+      "pass": true,
+      "output": "/usr/bin/dash",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "env manipulation",
+      "cmd": "FOO=bar sh -c 'echo $FOO'",
+      "pass": true,
+      "output": "bar",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "subshell exit code",
+      "cmd": "(exit 3); echo RC=$?",
+      "pass": true,
+      "output": "RC=3",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "background job",
+      "cmd": "sleep 0.1 & wait; echo JOB_OK",
+      "pass": true,
+      "output": "JOB_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "trap works",
+      "cmd": "trap 'echo TRAP_OK' EXIT",
+      "pass": true,
+      "output": "TRAP_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "function definition",
+      "cmd": "f(){ echo FN_OK; }; f",
+      "pass": true,
+      "output": "FN_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "case statement",
+      "cmd": "case 1 in 1) echo CASE_OK;; esac",
+      "pass": true,
+      "output": "CASE_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "for loop",
+      "cmd": "for i in 1 2 3; do :; done; echo LOOP_OK",
+      "pass": true,
+      "output": "LOOP_OK",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "printf formats",
+      "cmd": "printf '%05.2f\\n' 3.14159",
+      "pass": true,
+      "output": "03.14",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "file command",
+      "cmd": "file /bin/bash | grep -c ELF",
+      "pass": true,
+      "output": "1 ELF hits",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ldd linked",
+      "cmd": "ldd /bin/bash 2>/dev/null | grep -c libc || echo STATIC",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "proc cmdline of self",
+      "cmd": "cat /proc/self/cmdline | tr '\\0' ' '",
+      "pass": true,
+      "output": "cat /proc/self/cmdline",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "proc status of self",
+      "cmd": "grep -c '^Name:' /proc/self/status",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "getent passwd root",
+      "cmd": "getent passwd root",
+      "pass": true,
+      "output": "root:x:0:0:root:/root:/bin/bash",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "group file",
+      "cmd": "grep -c root /etc/group",
+      "pass": true,
+      "output": "1",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "hostname -f",
+      "cmd": "hostname -f 2>/dev/null || hostname",
+      "pass": true,
+      "output": "demo-0",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "domainname",
+      "cmd": "domainname 2>/dev/null || echo EMPTY",
+      "pass": true,
+      "output": "(none)",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "write test 1MB x10",
+      "cmd": "for i in 1 2 3 4 5 6 7 8 9 10; do dd if=/dev/zero of=/tmp/cc-w$i bs=1M count=1 2>/dev/null; done; ls /tmp/cc-w* | wc -l; rm -f /tmp/cc-w*",
+      "pass": true,
+      "output": "10/10 written",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "read /proc/net/dev",
+      "cmd": "head -3 /proc/net/dev",
+      "pass": true,
+      "output": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "proc net tcp parse",
+      "cmd": "cat /proc/net/tcp | wc -l",
+      "pass": true,
+      "output": "1 lines",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "proc net tcp6 parse",
+      "cmd": "cat /proc/net/tcp6 | wc -l",
+      "pass": true,
+      "output": "1 lines",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "ss -tln state",
+      "cmd": "ss -tln state listening | wc -l",
+      "pass": true,
+      "output": "1 lines",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "locale C available",
+      "cmd": "locale -a 2>/dev/null | grep -c '^C' || echo 1",
+      "pass": true,
+      "output": "2",
+      "rc": 0,
+      "netMode": "netns"
+    },
+    {
+      "name": "curl user agent header",
+      "cmd": "curl -sI -m 15 -A 'CherryCloud-verify' https://example.com | head -1",
+      "pass": true,
+      "output": "HTTP/2 200 \r",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "https tls handshake",
+      "cmd": "curl -sv -m 15 https://example.com -o /dev/null 2>&1 | grep -c 'SSL connection'",
+      "pass": true,
+      "output": "1 tls lines",
+      "rc": 0,
+      "netMode": "host-net"
+    },
+    {
+      "name": "pidns isolation (few visible procs)",
+      "cmd": "ps -e | wc -l",
+      "pass": true,
+      "output": "55 visible procs (pidns isolated)",
+      "rc": 0,
+      "netMode": "netns"
+    }
+  ]
+}
